@@ -103,8 +103,7 @@ und nach jedem Update von selbst. `/mnt/hoerbuecher` ist bereits als Bibliothek 
 - **Auf dem Handy:** Adresse in Safari öffnen → Teilen → «Zum Home-Bildschirm».
 - **Sonos:** Knopf «Lautsprecher» (im Player oder in der Leiste unten) → Raum wählen. Die Boxen werden im Heimnetz von selbst gefunden;
   falls nicht (z. B. Boxen in einem anderen Netz): Zahnrad → Sonos → IP-Adresse einer Box eintragen.
-- **player.menet.ch verbinden** (für unterwegs): im eigenen Profil → Zahnrad → player.menet.ch → Code eingeben
-  (Code auf player.menet.ch → Geräte → «Code erzeugen»). Jedes Profil verbindet sein eigenes Konto.
+- **Apple Music:** braucht einmal den Schlüssel von Apple, siehe Abschnitt 7.
 - **Updates:** wie beim PC-Player über den Hinweis «Neue Version» in der Oberfläche – oder das Installations-Skript nochmals ausführen.
 
 ## 6. Tailscale: sichere Adresse (https) und Zugriff von unterwegs
@@ -148,6 +147,26 @@ jeweils mit demselben Konto anmelden (Familienmitglieder: im Tailscale-Admin unt
 - **Gäste** brauchen kein Tailscale: Der QR-Code der Jukebox zeigt immer die Adresse im Heimnetz.
 - **Sonos** läuft unverändert über das Heimnetz.
 - Prüfen: `tailscale status` (ist der Container verbunden?), `tailscale serve status` (Adresse).
+
+## 7. Apple Music einrichten (einmal)
+
+Der Heimserver erzeugt den Zugang zu Apple Music selbst. Dafür braucht er den Schlüssel aus dem Apple-Developer-Konto
+(Certificates, Identifiers & Profiles → **Keys** → Schlüssel mit «MusicKit»). Er liegt nur im Datenordner, nie im Internet.
+
+Zwei Dateien nach `/var/lib/myplayer/Hoerbuchplayer/` legen (z. B. mit WinSCP, oder in der Konsole mit `nano`):
+
+- `musickit.p8` – die Schlüsseldatei von Apple (Inhalt beginnt mit `-----BEGIN PRIVATE KEY-----`)
+- `musickit.json` – Team-ID und Schlüssel-ID: `{"team_id": "ABCDE12345", "key_id": "XYZ987WXYZ"}`
+
+Dann nur für den Dienst lesbar machen und neu starten:
+
+```bash
+chown myplayer: /var/lib/myplayer/Hoerbuchplayer/musickit.*; chmod 600 /var/lib/myplayer/Hoerbuchplayer/musickit.*
+systemctl restart myplayer
+```
+
+Danach im Player **Musik → Apple Music → Anmelden** mit der eigenen Apple-ID. Apple Music geht nur über die
+**https**-Adresse von Tailscale (Abschnitt 6).
 
 ## Hilfe
 
