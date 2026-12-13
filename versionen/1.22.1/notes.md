@@ -1,0 +1,2 @@
+- **Karaoke am Handy:** Solange «Jetzt läuft» mit dem Songtext offen ist, bleibt der Bildschirm an (kein automatisches Sperren mehr beim Mitsingen). Schliessen oder Text ausschalten = Bildschirm sperrt wieder wie gewohnt. iPhone: ab iOS 16.4 (als Symbol auf dem Home-Bildschirm ab iOS 18.4).
+- **Mehr Platz für den Songtext:** Mit eingeschaltetem Text ist die Bedienung unten kompakter (kleinere Knöpfe und Schrift, «Text», «Stimme leiser» und «Zur Musik» in einer Reihe) – auf einem grossen iPhone sind rund 50 % mehr Zeilen sichtbar.
