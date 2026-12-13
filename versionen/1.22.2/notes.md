@@ -1,0 +1,3 @@
+- **Karaoke noch kompakter:** Mit eingeschaltetem Text stehen Titel/Interpret, die Abspielknöpfe und «Früher/Später» jetzt **in einer Reihe** unter dem Fortschritt. «Neu suchen» (↻) ist nach oben rechts gewandert, die Verschiebung steht nur noch da, wenn eine eingestellt ist. Auf einem grossen iPhone hat der Songtext so nochmals rund 15 % mehr Platz.
+- Behoben: Bei langen Titeln wurde der Titel von der Reihe «Früher/Später» überdeckt.
+- Kleine iPhones: «Zur Musik» zeigt im Text-Modus nur das Symbol, damit alle Knöpfe in eine Reihe passen.
